@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AnalyzeService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76085d314ce96dbac6af3f83d85284d6d3df7e23")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49dcd9090108e2fdf94279038414dc1d523a9638")]
 [assembly: System.Reflection.AssemblyProductAttribute("AnalyzeService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AnalyzeService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
