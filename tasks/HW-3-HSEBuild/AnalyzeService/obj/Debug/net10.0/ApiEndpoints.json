@@ -1,0 +1,34 @@
+[
+  {
+    "ContainingType": "AnalyzeService.Controllers.ReportsController",
+    "Method": "CreateReport",
+    "RelativePath": "reports",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "AnalyzeService.Controllers.CreateReportRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AnalyzeService.Controllers.ReportsController",
+    "Method": "GetReport",
+    "RelativePath": "reports/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
