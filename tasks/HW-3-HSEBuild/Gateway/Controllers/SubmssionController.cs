@@ -10,13 +10,15 @@ namespace Gateway.Controllers;
 [Route("submissions")]
 public class SubmissionsController : ControllerBase
 {
+    private readonly IAnalyzeServiceClient _analyzeServiceClient;
     private readonly IStoreServiceClient _storeServiceClient;
     private readonly AppDbContext _db;
 
     public SubmissionsController(
-        IStoreServiceClient storeServiceClient, AppDbContext db)
+        IStoreServiceClient storeServiceClient, IAnalyzeServiceClient analyzeServiceClient, AppDbContext db)
     {
         _storeServiceClient = storeServiceClient;
+        _analyzeServiceClient = analyzeServiceClient;
         _db = db;
     }
     [HttpGet]
@@ -49,6 +51,12 @@ public class SubmissionsController : ControllerBase
                 storedFile.Id);
             _db.Submissions.Add(submission);
             await _db.SaveChangesAsync(cancellationToken);
+            var report = await _analyzeServiceClient.AnalyzeAsync(
+                submission.Id,
+                storedFile.Id,
+                storedFile.FileName,
+                storedFile.SizeBytes,
+                cancellationToken);
             return Ok(new
             {
                 studentName,
@@ -57,7 +65,8 @@ public class SubmissionsController : ControllerBase
                 fileName = storedFile.FileName,
                 sizeBytes = storedFile.SizeBytes,
                 submissionId = submission.Id,
-                submittedAt = submission.SubmittedAt
+                submittedAt = submission.SubmittedAt,
+                buildReport = report
             });
         }
         catch (HttpRequestException ex)

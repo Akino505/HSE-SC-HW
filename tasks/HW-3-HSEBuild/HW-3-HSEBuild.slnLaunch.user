@@ -9,6 +9,10 @@
       {
         "Path": "StoreService\\StoreService.csproj",
         "Action": "Start"
+      },
+      {
+        "Path": "AnalyzeService\\AnalyzeService.csproj",
+        "Action": "Start"
       }
     ]
   }

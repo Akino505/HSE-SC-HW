@@ -2,15 +2,14 @@ using Gateway.Data;
 using Gateway.Services;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddHttpClient<
-    IStoreServiceClient,
-    StoreServiceClient
->(client =>
+builder.Services.AddHttpClient<IStoreServiceClient, StoreServiceClient>(client =>
 {
-    var baseUrl = builder.Configuration[
-        "StoreService:BaseUrl"
-    ];
-
+    var baseUrl = builder.Configuration["StoreService:BaseUrl"];
+    client.BaseAddress = new Uri(baseUrl!);
+});
+builder.Services.AddHttpClient<IAnalyzeServiceClient, AnalyzeServiceClient>(client =>
+{
+    var baseUrl = builder.Configuration["AnalyzeService:BaseUrl"];
     client.BaseAddress = new Uri(baseUrl!);
 });
 // Add services to the container.
