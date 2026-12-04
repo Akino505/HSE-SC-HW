@@ -29,11 +29,8 @@ public class SubmissionsController : ControllerBase
     }
     [HttpPost]
     [Consumes("multipart/form-data")]
-    public async Task<IActionResult> CreateSubmission(
-        [FromForm] string studentName,
-        [FromForm] string assignmentId,
-        IFormFile file,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateSubmission([FromForm] string studentName, [FromForm] string assignmentId,
+        IFormFile file, CancellationToken cancellationToken)
     {
         if (file == null || file.Length == 0)
         {
@@ -45,18 +42,29 @@ public class SubmissionsController : ControllerBase
         try
         {
             var storedFile = await _storeServiceClient.UploadAsync(file, cancellationToken);
-            var submission = new Submission(
-                studentName,
-                assignmentId,
-                storedFile.Id);
+            var submission = new Submission(studentName, assignmentId, storedFile.Id);
             _db.Submissions.Add(submission);
             await _db.SaveChangesAsync(cancellationToken);
-            var report = await _analyzeServiceClient.AnalyzeAsync(
-                submission.Id,
-                storedFile.Id,
-                storedFile.FileName,
-                storedFile.SizeBytes,
-                cancellationToken);
+            BuildReportResponse report;
+            try
+            {
+                report = await _analyzeServiceClient.AnalyzeAsync(
+                    submission.Id,
+                    storedFile.Id,
+                    storedFile.FileName,
+                    storedFile.SizeBytes,
+                    cancellationToken);
+            }
+            catch (HttpRequestException ex)
+            {
+                return StatusCode(502, new
+                {
+                    error = "AnalyzeService is unavailable.",
+                    submissionId = submission.Id,
+                    details = ex.Message
+                });
+            }
+
             return Ok(new
             {
                 studentName,
@@ -75,6 +83,13 @@ public class SubmissionsController : ControllerBase
             {
                 error = "StoreService is unavailable.",
                 details = ex.Message
+            });
+        }
+        catch (TaskCanceledException)
+        {
+            return StatusCode(504, new
+            {
+                error = "A downstream service request timed out."
             });
         }
     }
