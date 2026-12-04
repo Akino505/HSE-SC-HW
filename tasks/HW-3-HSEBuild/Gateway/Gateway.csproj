@@ -7,7 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <Compile Remove="Controllers - Copy\**" />
+    <Content Remove="Controllers - Copy\**" />
+    <EmbeddedResource Remove="Controllers - Copy\**" />
+    <None Remove="Controllers - Copy\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.1" />
   </ItemGroup>
 
 </Project>
