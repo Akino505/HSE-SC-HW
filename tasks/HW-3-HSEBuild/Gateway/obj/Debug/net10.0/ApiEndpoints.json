@@ -1,6 +1,16 @@
 [
   {
     "ContainingType": "Gateway.Controllers.SubmissionsController",
+    "Method": "GetAll",
+    "RelativePath": "submissions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Gateway.Controllers.SubmissionsController",
     "Method": "CreateSubmission",
     "RelativePath": "submissions",
     "HttpMethod": "POST",

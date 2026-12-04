@@ -26,10 +26,10 @@ C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeServic
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\AnalyzeS.019BC3B3.Up2Date
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\AnalyzeService.dll
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\refint\AnalyzeService.dll
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\AnalyzeService.pdb
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\AnalyzeService.genruntimeconfig.cache
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\ref\AnalyzeService.dll
+C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\AnalyzeService\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

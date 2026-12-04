@@ -25,7 +25,6 @@ C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\StoreSer.C176D72D.Up2Date
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\StoreService.dll
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-3-HSEBuild\StoreService\obj\Debug\net10.0\refint\StoreService.dll
