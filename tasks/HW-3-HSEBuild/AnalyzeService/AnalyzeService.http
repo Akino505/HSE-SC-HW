@@ -1,4 +1,4 @@
-@AnalyzeService_HostAddress = http://localhost:5135
+@AnalyzeService_HostAddress = http://localhost:5041
 
 GET {{AnalyzeService_HostAddress}}/weatherforecast/
 Accept: application/json

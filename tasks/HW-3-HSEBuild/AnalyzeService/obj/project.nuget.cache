@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kgIsT6wWeTg=",
+  "dgSpecHash": "qNiEsTxHE6s=",
   "success": true,
-  "projectFilePath": "C:\\Users\\9mabl\\source\\repos\\Akino505\\HSE-SC-HW\\tasks\\AnalyzeService\\AnalyzeService.csproj",
+  "projectFilePath": "C:\\Users\\9mabl\\source\\repos\\Akino505\\HSE-SC-HW\\tasks\\HW-3-HSEBuild\\AnalyzeService\\AnalyzeService.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\9mabl\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
     "C:\\Users\\9mabl\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
