@@ -1,5 +1,21 @@
 [
   {
+    "ContainingType": "Gateway.Controllers.AssignmentsController",
+    "Method": "GetAssignmentReports",
+    "RelativePath": "assignments/{assignmentId}/reports",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "assignmentId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Gateway.Controllers.SubmissionsController",
     "Method": "GetAll",
     "RelativePath": "submissions",

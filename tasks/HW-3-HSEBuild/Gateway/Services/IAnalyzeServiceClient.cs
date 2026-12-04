@@ -8,4 +8,5 @@ public interface IAnalyzeServiceClient
         string fileName,
         long sizeBytes,
         CancellationToken cancellationToken);
+    Task<BuildReportResponse?> GetReportBySubmissionAsync(int submissionId, CancellationToken cancellationToken);
 }

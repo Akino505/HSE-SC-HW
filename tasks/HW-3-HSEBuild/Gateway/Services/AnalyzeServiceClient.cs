@@ -36,4 +36,14 @@ public class AnalyzeServiceClient : IAnalyzeServiceClient
         }
         return report;
     }
+    public async Task<BuildReportResponse?> GetReportBySubmissionAsync(int submissionId, CancellationToken cancellationToken)
+    {
+        var response = await _httpClient.GetAsync($"/reports/by-submission/{submissionId}", cancellationToken);
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<BuildReportResponse>(cancellationToken: cancellationToken);
+    }
 }

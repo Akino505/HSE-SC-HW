@@ -19,9 +19,7 @@ public class ReportsController : ControllerBase
         _analysisService = analysisService;
     }
     [HttpPost]
-    public async Task<IActionResult> CreateReport(
-        [FromBody] CreateReportRequest request,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateReport([FromBody] CreateReportRequest request, CancellationToken cancellationToken)
     {
         var report = _analysisService.Analyze(
             request.SubmissionId,
@@ -33,16 +31,30 @@ public class ReportsController : ControllerBase
         await _db.SaveChangesAsync(cancellationToken);
         return Ok(report);
     }
+
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetReport(
-        int id,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetReport(int id, CancellationToken cancellationToken)
     {
         var report = await _db.BuildReports
             .AsNoTracking()
             .FirstOrDefaultAsync(
                 r => r.Id == id,
                 cancellationToken);
+        if (report == null)
+        {
+            return NotFound();
+        }
+        return Ok(report);
+    }
+
+    [HttpGet("by-submission/{submissionId}")]
+    public async Task<IActionResult> GetReportBySubmission(int submissionId, CancellationToken cancellationToken)
+    {
+        var report = await _db.BuildReports.AsNoTracking()
+            .FirstOrDefaultAsync(
+                r => r.SubmissionId == submissionId,
+                cancellationToken);
+
         if (report == null)
         {
             return NotFound();

@@ -5,6 +5,28 @@
     "version": "1.0"
   },
   "paths": {
+    "/assignments/{assignmentId}/reports": {
+      "get": {
+        "tags": [
+          "Assignments"
+        ],
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/submissions": {
       "get": {
         "tags": [
@@ -62,6 +84,9 @@
   },
   "components": { },
   "tags": [
+    {
+      "name": "Assignments"
+    },
     {
       "name": "Submissions"
     }
