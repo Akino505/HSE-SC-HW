@@ -37,5 +37,26 @@ namespace StoreService.Services
                 fullPath
                 );
         }
+        public Artifact? Get(string id)
+        {
+            if (!Guid.TryParse(id, out _))
+            {
+                return null;
+            }
+            string? filePath = Directory.EnumerateFiles(_storagePath)
+                .FirstOrDefault(path => Path.GetFileNameWithoutExtension(path).Equals(id, StringComparison.OrdinalIgnoreCase));
+            if (filePath == null)
+            {
+                return null;
+            }
+            var fileInfo = new FileInfo(filePath);
+            return new Artifact(
+                id,
+                Path.GetFileName(filePath),
+                fileInfo.Length,
+                filePath
+            );
+        }
+
     }
 }

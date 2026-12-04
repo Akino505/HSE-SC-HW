@@ -6,4 +6,5 @@ public interface IFileStorageService
     Task<Artifact> SaveAsync(
         IFormFile file,
         CancellationToken cancellationToken);
+    Artifact? Get(string id);
 }
