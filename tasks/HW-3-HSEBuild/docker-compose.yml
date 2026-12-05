@@ -1,0 +1,49 @@
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      StoreService__BaseUrl: http://storeservice:8080
+      AnalyzeService__BaseUrl: http://analyzeservice:8080
+      ConnectionStrings__DefaultConnection: "Data Source=/app/data/HSEbuild.db"
+    volumes:
+      - gateway-data:/app/data
+    depends_on:
+      - storeservice
+      - analyzeservice
+
+  storeservice:
+    build:
+      context: .
+      dockerfile: StoreService/Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    volumes:
+      - store-files:/app/Storage
+
+  analyzeservice:
+    build:
+      context: .
+      dockerfile: AnalyzeService/Dockerfile
+    ports:
+      - "8082:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Data Source=/app/data/analyzeservice.db"
+    volumes:
+      - analyze-data:/app/data
+
+volumes:
+  gateway-data:
+  store-files:
+  analyze-data:

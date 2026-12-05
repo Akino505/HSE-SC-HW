@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AnalyzeService/AnalyzeService.csproj" Id="cdf41ee9-5e17-4874-8063-0ca10c66adf4" />
+  <Project Path="Gateway/Gateway.csproj" />
+  <Project Path="StoreService/StoreService.csproj" />
+</Solution>
