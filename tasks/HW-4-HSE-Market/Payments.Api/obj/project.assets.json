@@ -554,6 +554,19 @@
           }
         }
       },
+      "RabbitMQ.Client/7.3.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/RabbitMQ.Client.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/RabbitMQ.Client.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Swashbuckle.AspNetCore/10.3.1": {
         "type": "package",
         "dependencies": {
@@ -2358,6 +2371,23 @@
         "postgresql.png"
       ]
     },
+    "RabbitMQ.Client/7.3.0": {
+      "sha512": "6bAg8jxUdOw6exxmaOIpE9QiNr8+rUAaJZrAezxf3RaRJ+YnHgOh7pqqsMaTNHPL7wj8FSNAOtzGoWxSHuqsqw==",
+      "type": "package",
+      "path": "rabbitmq.client/7.3.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/net8.0/RabbitMQ.Client.dll",
+        "lib/net8.0/RabbitMQ.Client.xml",
+        "lib/netstandard2.0/RabbitMQ.Client.dll",
+        "lib/netstandard2.0/RabbitMQ.Client.xml",
+        "rabbitmq.client.7.3.0.nupkg.sha512",
+        "rabbitmq.client.nuspec"
+      ]
+    },
     "Swashbuckle.AspNetCore/10.3.1": {
       "sha512": "aCaJQAUxU2SZhN0lXqTfa+6/hJ7RdofjtbWu4oXSmsQ+z7WFJQvAAPrvn5rQI/ly8M/Vu381wtlbA1FUYseHPg==",
       "type": "package",
@@ -2633,6 +2663,7 @@
       "Microsoft.EntityFrameworkCore >= 10.0.16",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.16",
       "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.4",
+      "RabbitMQ.Client >= 7.3.0",
       "Shared.Contracts >= 1.0.0",
       "Swashbuckle.AspNetCore >= 10.3.1"
     ]
@@ -2710,6 +2741,10 @@
           "Npgsql.EntityFrameworkCore.PostgreSQL": {
             "target": "Package",
             "version": "[10.0.4, )"
+          },
+          "RabbitMQ.Client": {
+            "target": "Package",
+            "version": "[7.3.0, )"
           },
           "Swashbuckle.AspNetCore": {
             "target": "Package",

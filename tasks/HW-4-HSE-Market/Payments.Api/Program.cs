@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Payments.Api.Application.Services;
+using Payments.Api.Infrastructure.Messaging;
+using Payments.Api.Infrastructure.Messaging.Consumers;
 using Payments.Api.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +11,12 @@ builder.Services.AddDbContext<PaymentsDbContext>(options =>
         builder.Configuration.GetConnectionString("PaymentsDb")));
 
 builder.Services.AddControllers();
-
+builder.Services.AddHostedService<OutboxPublisher>();
+builder.Services.AddScoped<PaymentProcessingService>();
+builder.Services.AddSingleton<RabbitMqConnection>();
+builder.Services.AddSingleton<RabbitMqTopology>();
+builder.Services.AddHostedService<RabbitMqStartupCheck>();
+builder.Services.AddHostedService<OrderCreatedConsumer>();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

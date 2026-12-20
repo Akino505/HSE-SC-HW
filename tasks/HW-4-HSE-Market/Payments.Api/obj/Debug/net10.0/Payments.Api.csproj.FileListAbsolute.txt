@@ -278,3 +278,5 @@ C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Ap
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Api\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Api\bin\Debug\net10.0\RabbitMQ.Client.dll
+C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\Payments.Api\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
