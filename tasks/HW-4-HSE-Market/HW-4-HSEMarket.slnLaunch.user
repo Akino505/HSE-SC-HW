@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Orders.Api\\Orders.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Payments.Api\\Payments.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ApiGateway\\ApiGateway.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
