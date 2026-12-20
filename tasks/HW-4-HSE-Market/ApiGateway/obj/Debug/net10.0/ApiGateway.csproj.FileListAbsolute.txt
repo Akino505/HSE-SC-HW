@@ -31,7 +31,6 @@ C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\scopedcss\scopedcss.cache
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\scopedcss\bundle\ApiGateway.styles.css
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\compressed\gqma88l02j-{0}-rjdcloqhyr-rjdcloqhyr.gz
-C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\compressed\4b74igg3d5-{0}-rzkqkmctpb-rzkqkmctpb.gz
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\compressed\n9h3npoota-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\compressed\gl1r1zjhmm-{0}-s4lgjzma9z-s4lgjzma9z.gz
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\staticwebassets.build.json
@@ -46,3 +45,4 @@ C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\ApiGateway.pdb
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\ApiGateway.genruntimeconfig.cache
 C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\ref\ApiGateway.dll
+C:\Users\9mabl\source\repos\Akino505\HSE-SC-HW\tasks\HW-4-HSE-Market\ApiGateway\obj\Debug\net10.0\compressed\4b74igg3d5-{0}-1knzezcblr-1knzezcblr.gz

@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="ApiGateway/ApiGateway.csproj" />
   <Project Path="Orders.Api/Orders.Api.csproj" />
-  <Project Path="Paymnets.Api/Payments.Api.csproj" />
+  <Project Path="Payments.Api/Payments.Api.csproj" />
   <Project Path="Shared.Contracts/Shared.Contracts.csproj" />
 </Solution>
