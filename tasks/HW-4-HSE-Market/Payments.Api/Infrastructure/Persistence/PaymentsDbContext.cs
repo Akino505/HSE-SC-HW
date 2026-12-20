@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Payments.Api.Domain.Entities;
+using Payments.Api.Infrastructure.Inbox;
 
 namespace Payments.Api.Infrastructure.Persistence
 {
@@ -12,9 +13,22 @@ namespace Payments.Api.Infrastructure.Persistence
         public DbSet<Account> Accounts => Set<Account>();
         public DbSet<Payment> Payments => Set<Payment>();
         public DbSet<AccountTransaction> AccountTransactions => Set<AccountTransaction>();
+        public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<InboxMessage>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasIndex(x => x.MessageId)
+                    .IsUnique();
+
+                entity.Property(x => x.MessageType)
+                    .HasMaxLength(200)
+                    .IsRequired();
+            });
+
             modelBuilder.Entity<Account>(entity =>
             {
                 entity.HasKey(x => x.Id);
