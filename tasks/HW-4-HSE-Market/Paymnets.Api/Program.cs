@@ -1,5 +1,10 @@
-var builder = WebApplication.CreateBuilder(args);
+using Microsoft.EntityFrameworkCore;
+using Payments.Api.Infrastructure.Persistence;
 
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<PaymentsDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("PaymentsDb")));
 // Add services to the container.
 
 builder.Services.AddControllers();
