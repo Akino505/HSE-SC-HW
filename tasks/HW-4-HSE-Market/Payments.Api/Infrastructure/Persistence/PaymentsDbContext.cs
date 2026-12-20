@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Payments.Api.Domain.Entities;
 using Payments.Api.Infrastructure.Inbox;
+using Payments.Api.Infrastructure.Outbox;
 
 namespace Payments.Api.Infrastructure.Persistence
 {
@@ -14,6 +15,7 @@ namespace Payments.Api.Infrastructure.Persistence
         public DbSet<Payment> Payments => Set<Payment>();
         public DbSet<AccountTransaction> AccountTransactions => Set<AccountTransaction>();
         public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
+        public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -26,6 +28,21 @@ namespace Payments.Api.Infrastructure.Persistence
 
                 entity.Property(x => x.MessageType)
                     .HasMaxLength(200)
+                    .IsRequired();
+            });
+
+            modelBuilder.Entity<OutboxMessage>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasIndex(x => x.MessageId)
+                    .IsUnique();
+
+                entity.Property(x => x.MessageType)
+                    .HasMaxLength(200)
+                    .IsRequired();
+
+                entity.Property(x => x.Payload)
                     .IsRequired();
             });
 
