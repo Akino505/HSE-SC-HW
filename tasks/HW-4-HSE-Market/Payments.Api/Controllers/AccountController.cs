@@ -44,18 +44,27 @@ namespace Payments.Api.Controllers
 
         // Пополнение счёта
         [HttpPost("deposit")]
-        public async Task<IActionResult> Deposit(
-            [FromBody] DepositRequest request)
+        public async Task<IActionResult> Deposit([FromBody] DepositRequest request)
         {
             if (request.Amount <= 0)
             {
                 return BadRequest("Amount must be greater than zero.");
             }
-            var account = await _db.Accounts.FirstOrDefaultAsync(x => x.UserId == request.UserId);
+            await using var dbTransaction =
+                await _db.Database.BeginTransactionAsync();
+            var account = await _db.Accounts
+                .FromSqlInterpolated($"""
+            SELECT * FROM "Accounts"
+            WHERE "UserId" = {request.UserId}
+            FOR UPDATE
+            """)
+                .FirstOrDefaultAsync();
             if (account == null)
             {
+                await dbTransaction.RollbackAsync();
                 return NotFound("Account not found.");
             }
+
             account.Balance += request.Amount;
             var transaction = new AccountTransaction
             {
@@ -66,6 +75,7 @@ namespace Payments.Api.Controllers
             };
             _db.AccountTransactions.Add(transaction);
             await _db.SaveChangesAsync();
+            await dbTransaction.CommitAsync();
             return Ok(new BalanceResponse
             {
                 UserId = account.UserId,

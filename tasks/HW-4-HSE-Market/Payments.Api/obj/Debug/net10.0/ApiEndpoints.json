@@ -1,0 +1,50 @@
+[
+  {
+    "ContainingType": "Payments.Api.Controllers.AccountsController",
+    "Method": "CreateAccount",
+    "RelativePath": "api/accounts",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Payments.Api.DTO.CreateAccountRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Payments.Api.Controllers.AccountsController",
+    "Method": "GetBalance",
+    "RelativePath": "api/accounts/{userId}/balance",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Payments.Api.Controllers.AccountsController",
+    "Method": "Deposit",
+    "RelativePath": "api/accounts/deposit",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Payments.Api.DTO.DepositRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
