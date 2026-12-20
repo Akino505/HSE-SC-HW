@@ -7,16 +7,14 @@ using Payments.Api.Domain.Entities;
 namespace Payments.Api.Controllers
 {
     [ApiController]
-    [Route("api/[accounts]")]
+    [Route("api/accounts")]
     public class AccountsController : ControllerBase
     {
         private readonly PaymentsDbContext _db;
-
         public AccountsController(PaymentsDbContext db)
         {
             _db = db;
         }
-
         [HttpPost]
         public async Task<IActionResult> CreateAccount(
             [FromBody] CreateAccountRequest request)
@@ -37,7 +35,7 @@ namespace Payments.Api.Controllers
             return CreatedAtAction(
                 nameof(GetBalance),
                 new { userId = account.UserId },
-                new BalanceResponce
+                new BalanceResponse
                 {
                     UserId = account.UserId,
                     Balance = account.Balance
@@ -66,10 +64,9 @@ namespace Payments.Api.Controllers
                 Amount = request.Amount,
                 Type = TransactionType.Deposit
             };
-
             _db.AccountTransactions.Add(transaction);
             await _db.SaveChangesAsync();
-            return Ok(new BalanceResponce
+            return Ok(new BalanceResponse
             {
                 UserId = account.UserId,
                 Balance = account.Balance
@@ -85,7 +82,7 @@ namespace Payments.Api.Controllers
             {
                 return NotFound("Account not found.");
             }
-            return Ok(new BalanceResponce
+            return Ok(new BalanceResponse
             {
                 UserId = account.UserId,
                 Balance = account.Balance
